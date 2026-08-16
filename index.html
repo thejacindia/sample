@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>The JAC India | Loans & Financial Solutions</title>
-<meta name="description" content="The JAC India - Your trusted partner for Home Loan, Personal Loan, Business Loan, Mortgage Loan, Gold Loan and Vehicle Loan.">
+<meta name="description" content="The JAC India">
 
 <style>
 
@@ -57,8 +57,11 @@ select{
 }
 
 .container{
-    width:min(1180px,92%);
-    margin:auto;
+   /* width:min(1180px,96%);
+    margin:auto;*/
+    width:96%;
+    max-width:1400px;
+    margin:0 auto;
 }
 
 /* =========================================================
@@ -67,12 +70,12 @@ select{
 
 .topbar{
     background:#f4f8fd;
-    border-bottom:1px solid #e8eef5;
-    font-size:12px;
+    border-bottom:2px solid #e9e8f5;
+    font-size:16px;
 }
 
 .topbar-inner{
-    min-height:35px;
+    min-height:40px;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -222,7 +225,7 @@ header{
    ========================================================= */
 
 .hero{
-    min-height:535px;
+    min-height:650px;
     background:
     radial-gradient(circle at 80% 20%,#e6f3ff 0,transparent 34%),
     linear-gradient(180deg,#fff,#f8fbff);
@@ -230,9 +233,9 @@ header{
 }
 
 .hero-inner{
-    min-height:535px;
+    min-height:650px;
     display:grid;
-    grid-template-columns:50% 50%;
+    grid-template-columns:46% 54%;
     align-items:center;
 }
 
@@ -633,6 +636,151 @@ header{
 }
 
 /* =========================================================
+   SPLIT HERO + TWO BUSINESS PATHS
+   ========================================================= */
+
+.hero-paths{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    padding:22px 0;
+}
+
+.hero-path-head{
+    padding-left:6px;
+    margin-bottom:2px;
+}
+
+.hero-path-head .section-label{
+    margin-bottom:5px;
+}
+
+.hero-path-head h2{
+    color:var(--dark);
+    font-size:27px;
+    line-height:1.15;
+    margin-bottom:6px;
+}
+
+.hero-path-head p{
+    font-size:12px;
+    line-height:1.5;
+    max-width:500px;
+}
+
+.path-stack{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.path-card{
+    position:relative;
+    overflow:hidden;
+    border:1px solid #dfe8f3;
+    border-radius:16px;
+    padding:18px 20px;
+    background:#fff;
+    box-shadow:0 10px 28px rgba(21,61,108,.08);
+    transition:.25s;
+    display:grid;
+    grid-template-columns:48px 1fr;
+    gap:15px;
+    align-items:start;
+    min-height:170px;
+}
+
+.path-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 40px rgba(21,61,108,.13);
+}
+
+.path-card.primary{
+    background:linear-gradient(145deg,#062f6c,#0756af);
+    color:#fff;
+    border-color:#0756af;
+}
+
+.path-icon{
+    width:48px;
+    height:48px;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    background:#eaf4ff;
+}
+
+.path-card.primary .path-icon{
+    background:rgba(255,255,255,.13);
+}
+
+.path-content h3{
+    color:var(--dark);
+    font-size:21px;
+    line-height:1.2;
+    margin:0 0 8px;
+}
+
+.path-card.primary .path-content h3{
+    color:#fff;
+}
+
+.path-content p{
+    font-size:11px;
+    line-height:1.55;
+    margin-bottom:8px;
+}
+
+.path-points{
+    list-style:none;
+    margin:0 0 10px;
+    padding:0;
+}
+
+.path-points li{
+    font-size:10px;
+    margin:4px 0;
+    padding-left:14px;
+    position:relative;
+}
+
+.path-points li:before{
+    content:'✓';
+    position:absolute;
+    left:0;
+    color:#08b89b;
+    font-weight:700;
+}
+
+.path-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 16px;
+    border-radius:24px;
+    background:var(--blue);
+    color:#fff;
+    font-size:10px;
+    font-weight:700;
+}
+
+.path-card.primary .path-btn{
+    background:#fff;
+    color:var(--blue);
+}
+
+@media(min-width:1001px){
+    .hero-paths{
+        padding:18px 0;
+    }
+    .path-card{
+        min-height:165px;
+    }
+}
+
+/* =========================================================
    FEATURED SECTION
    ========================================================= */
 
@@ -856,6 +1004,11 @@ header{
     font-size:12px;
 }
 
+textarea.form-control{
+    resize:vertical;
+    min-height:70px;
+}
+
 .form-full{
     grid-column:1/-1;
 }
@@ -875,68 +1028,269 @@ header{
 }
 
 /* =========================================================
-   CALCULATORS
+   CALCULATOR
    ========================================================= */
 
 .calculators{
     background:#f4f8fd;
 }
 
-.calculator-grid{
+.loan-calculator-box{
     display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.calculator{
+    grid-template-columns:1fr 1fr;
+    gap:35px;
     background:#fff;
     border:1px solid var(--border);
-    border-radius:13px;
-    padding:25px;
+    border-radius:16px;
+    padding:30px;
+    box-shadow:var(--shadow);
 }
 
-.calculator h3{
+.calculator-left,
+.calculator-right{
+    min-width:0;
+}
+
+.calculator-left h3,
+.calculator-right h3{
     color:var(--dark);
-    font-size:17px;
-    margin-bottom:18px;
+    font-size:19px;
+    margin-bottom:20px;
 }
 
 .calc-input{
-    margin-bottom:15px;
+    margin-bottom:16px;
 }
 
 .calc-input label{
     display:block;
     color:#52647c;
     font-size:11px;
-    margin-bottom:5px;
+    font-weight:600;
+    margin-bottom:6px;
 }
 
 .calc-input input{
     width:100%;
-    padding:10px;
+    padding:12px 13px;
     border:1px solid #d9e3ef;
-    border-radius:6px;
+    border-radius:7px;
     outline:none;
+    font-size:13px;
+    color:#243b5a;
+    background:#fff;
 }
 
-.calc-result{
-    background:#eef6ff;
-    border-radius:8px;
-    padding:15px;
-    margin-top:10px;
+.calc-input input:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(7,84,184,.08);
 }
 
-.calc-result span{
+.loan-results{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:20px;
+}
+
+.result-card{
+    background:#f7faff;
+    border:1px solid #e3ecf7;
+    border-radius:10px;
+    padding:14px;
+}
+
+.result-card span{
     display:block;
     font-size:10px;
+    color:#61728a;
+    margin-bottom:4px;
 }
 
-.calc-result strong{
+.result-card strong{
+    display:block;
     color:var(--blue);
-    font-size:22px;
+    font-size:19px;
+    line-height:1.2;
 }
 
+.result-card.total-card{
+    grid-column:1/-1;
+    background:#eef6ff;
+    border-color:#d7e8fa;
+}
+
+.result-card.total-card strong{
+    font-size:23px;
+}
+
+.chart-card{
+    height:100%;
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.loan-chart-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:5px auto 20px;
+}
+
+.loan-chart{
+    width:245px;
+    height:245px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    background:conic-gradient(var(--blue) 0deg,var(--blue) 0deg,#f59e0b 0deg,#f59e0b 360deg);
+    transition:background .3s ease;
+}
+
+.loan-chart::before{
+    content:"";
+    position:absolute;
+    width:155px;
+    height:155px;
+    border-radius:50%;
+    background:#fff;
+}
+
+.loan-chart-center{
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.loan-chart-center span{
+    display:block;
+    color:#728198;
+    font-size:11px;
+    margin-bottom:2px;
+}
+
+.loan-chart-center strong{
+    display:block;
+    color:var(--dark);
+    font-size:21px;
+}
+
+.chart-details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.chart-detail{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:#f8fbff;
+    border:1px solid #e5edf6;
+    border-radius:9px;
+    padding:12px;
+}
+
+.chart-dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    flex:0 0 11px;
+}
+
+.principal-dot{
+    background:var(--blue);
+}
+
+.interest-dot{
+    background:#f59e0b;
+}
+
+.chart-detail small{
+    display:block;
+    color:#718097;
+    font-size:9px;
+}
+
+.chart-detail strong{
+    display:block;
+    color:var(--dark);
+    font-size:13px;
+    margin-top:2px;
+}
+
+.summary-box{
+    margin-top:14px;
+    border-top:1px solid #e5edf6;
+    padding-top:12px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:5px 0;
+}
+
+.summary-row span{
+    font-size:10px;
+    color:#68798e;
+}
+
+.summary-row strong{
+    font-size:11px;
+    color:var(--dark);
+}
+
+/* =========================================================
+   CALCULATOR MOBILE
+========================================================= */
+
+@media(max-width:1000px){
+
+    .loan-calculator-box{
+        grid-template-columns:1fr;
+    }
+
+    .chart-card{
+        min-height:auto;
+    }
+
+}
+
+@media(max-width:560px){
+
+    .loan-calculator-box{
+        padding:20px;
+    }
+
+    .loan-results{
+        grid-template-columns:1fr;
+    }
+
+    .result-card.total-card{
+        grid-column:auto;
+    }
+
+    .chart-details{
+        grid-template-columns:1fr;
+    }
+
+    .loan-chart{
+        width:210px;
+        height:210px;
+    }
+
+    .loan-chart::before{
+        width:135px;
+        height:135px;
+    }
+
+}
 /* =========================================================
    PARTNERS
    ========================================================= */
@@ -965,92 +1319,6 @@ header{
     font-size:12px;
 }
 
-/* =========================================================
-   FAQ
-   ========================================================= */
-
-.faq{
-    background:#f5f9fe;
-}
-
-.faq-container{
-    max-width:850px;
-    margin:auto;
-}
-
-.faq-item{
-    background:#fff;
-    border:1px solid var(--border);
-    border-radius:8px;
-    margin-bottom:10px;
-    overflow:hidden;
-}
-
-.faq-question{
-    padding:17px 20px;
-    cursor:pointer;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    color:var(--dark);
-    font-weight:600;
-    font-size:13px;
-}
-
-.faq-answer{
-    max-height:0;
-    overflow:hidden;
-    transition:.3s;
-}
-
-.faq-answer p{
-    padding:0 20px 18px;
-    font-size:12px;
-}
-
-.faq-item.active .faq-answer{
-    max-height:200px;
-}
-
-.faq-item.active .faq-plus{
-    transform:rotate(45deg);
-}
-
-.faq-plus{
-    font-size:20px;
-    transition:.3s;
-    color:var(--blue);
-}
-
-/* =========================================================
-   SEO CONTENT
-   ========================================================= */
-
-.content-section{
-    padding:65px 0;
-}
-
-.content{
-    max-width:950px;
-    margin:auto;
-}
-
-.content h2{
-    color:var(--dark);
-    font-size:28px;
-    margin-bottom:15px;
-}
-
-.content h3{
-    color:var(--dark);
-    font-size:19px;
-    margin:25px 0 8px;
-}
-
-.content p{
-    font-size:13px;
-    margin-bottom:13px;
-}
 
 /* =========================================================
    CTA
@@ -1273,6 +1541,17 @@ footer li a:hover{
     .hero-inner{
         grid-template-columns:1fr;
         text-align:center;
+        min-height:auto;
+    }
+
+    .hero-paths{
+        padding:20px 0 50px;
+        text-align:left;
+    }
+
+    .hero-path-head{
+        padding-left:0;
+        text-align:center;
     }
 
     .hero-content{
@@ -1476,11 +1755,20 @@ footer li a:hover{
     </span>
 </div>
 
-<a href="#apply" class="apply-btn">
-Apply Now →
 </a>
 
+<nav class="nav" id="nav">
+    <a href="#home">Home</a>
+    <a href="#loans">Loans</a>
+    <a href="#customer-apply">Need a Loan?</a>
+    <a href="#connector-apply">Have a Loan File?</a>
+    <a href="#calculators">Calculator</a>
+    <a href="#about">About Us</a>
 </nav>
+
+<button class="mobile-menu" type="button" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('active')">
+☰
+</button>
 
 </div>
 
@@ -1513,178 +1801,62 @@ and a simple application process.
 </p>
 
 
-<div class="hero-buttons">
-
-<a href="#apply" class="btn btn-blue">
-    Apply for a Loan →
-</a>
-
-<a href="tel:+91XXXXXXXXXX" class="btn btn-white">
-    ☎ Talk to an Expert
-</a>
-
-</div>
-
 
 <div class="hero-points">
+    <div class="hero-point">
+        <div class="point-icon">✓</div>
+        <div><strong>Multiple Lending Options</strong><small>Suitable lender choices</small></div>
+    </div>
 
-<div class="hero-point">
-
-<div class="point-icon">✓</div>
-
-<div>
-<strong>Trusted Partners</strong>
-<small>Banks & NBFCs</small>
+    <div class="hero-point">
+        <div class="point-icon">⚡</div>
+        <div><strong>Guided Processing</strong><small>Support from enquiry to disbursal</small></div>
+    </div>
 </div>
 
 </div>
 
+<!-- RIGHT SIDE: TWO BUSINESS PATHS -->
+<div class="hero-paths">
 
-<div class="hero-point">
 
-<div class="point-icon">⚡</div>
 
-<div>
-<strong>Quick Process</strong>
-<small>Simple Documentation</small>
+
+<div class="path-stack">
+
+<div class="path-card primary" id="customer-path">
+    <div class="path-icon">💳</div>
+    <div class="path-content">
+        <h3>Need a Loan?</h3>
+        <p>Tell us what you need. We help you explore suitable loan options and guide you through the application process.</p>
+        <ul class="path-points">
+            <li>Home, Personal, Business &amp; other loan options</li>
+            <li>Eligibility and documentation guidance</li>
+        </ul>
+        <a href="#customer-apply" class="path-btn">Apply for a Loan →</a>
+    </div>
+</div>
+
+<div class="path-card" id="connector-path">
+    <div class="path-icon">🤝</div>
+    <div class="path-content">
+        <h3>FOR CONNECTORS / DSAs</h3>
+        <p>Have a customer or loan file? Share the file with us. We help assess the case, identify a suitable lender and coordinate the processing journey.</p>
+        <ul class="path-points">
+            <li>Submit your eligible customer loan files</li>
+            <li>Placement support with suitable banks / NBFCs</li>
+            <li>Connector payout handled as per agreed arrangement</li>
+        </ul>
+        <a href="#connector-apply" class="path-btn">Submit a Loan File →</a>
+    </div>
 </div>
 
 </div>
-
-
-<div class="hero-point">
-
-<div class="point-icon">🔒</div>
-
-<div>
-<strong>Secure</strong>
-<small>Your Data is Safe</small>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="hero-art">
-
-<div class="art-circle">
-
-<div class="city">
-
-<div class="building"></div>
-<div class="building"></div>
-<div class="building"></div>
-<div class="building"></div>
-<div class="building"></div>
-<div class="building"></div>
-<div class="building"></div>
-
-</div>
-
-
-<div class="house-art">
-
-<div class="roof"></div>
-
-<div class="house-window window1"></div>
-<div class="house-window window2"></div>
-
-<div class="house-door"></div>
-
-</div>
-
-
-<div class="car">
-
-<div class="car-window one"></div>
-<div class="car-window two"></div>
-
-<div class="wheel one"></div>
-<div class="wheel two"></div>
-
-</div>
-
-
-<div class="gold-stack">
-
-<span></span>
-<span></span>
-<span></span>
-<span></span>
-
-</div>
-
-</div>
-
 </div>
 
 </div>
 
 </section>
-
-
-<!-- =========================================================
-     TRUST STRIP
-========================================================= -->
-
-<section class="trust-strip">
-
-<div class="container trust-grid">
-
-<div class="trust-box">
-
-<div class="trust-box-icon">🏦</div>
-
-<div>
-<strong>Multiple Lenders</strong>
-<small>More financial options</small>
-</div>
-
-</div>
-
-
-<div class="trust-box">
-
-<div class="trust-box-icon">⚡</div>
-
-<div>
-<strong>Quick Process</strong>
-<small>Simple application</small>
-</div>
-
-</div>
-
-
-<div class="trust-box">
-
-<div class="trust-box-icon">📄</div>
-
-<div>
-<strong>Easy Documentation</strong>
-<small>Guided process</small>
-</div>
-
-</div>
-
-
-<div class="trust-box">
-
-<div class="trust-box-icon">🛡</div>
-
-<div>
-<strong>Secure Process</strong>
-<small>Your information matters</small>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
 
 <!-- =========================================================
      LOAN PRODUCTS
@@ -1726,8 +1898,6 @@ Finance your dream home with suitable
 home loan options.
 </p>
 
-<a href="#apply">Apply Now →</a>
-
 </div>
 
 
@@ -1741,8 +1911,6 @@ home loan options.
 Financial support for business expansion
 and working capital.
 </p>
-
-<a href="#apply">Apply Now →</a>
 
 </div>
 
@@ -1758,8 +1926,6 @@ Flexible financing for your personal
 financial requirements.
 </p>
 
-<a href="#apply">Apply Now →</a>
-
 </div>
 
 
@@ -1773,8 +1939,6 @@ financial requirements.
 Explore loan options against eligible
 property.
 </p>
-
-<a href="#apply">Apply Now →</a>
 
 </div>
 
@@ -1790,8 +1954,6 @@ Access funds against eligible gold
 jewellery.
 </p>
 
-<a href="#apply">Apply Now →</a>
-
 </div>
 
 
@@ -1805,71 +1967,6 @@ jewellery.
 Finance your new or used vehicle with
 suitable options.
 </p>
-
-<a href="#apply">Apply Now →</a>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     FEATURED
-========================================================= -->
-
-<section class="section featured">
-
-<div class="container">
-
-<div class="featured-grid">
-
-
-<div class="feature-card feature-blue">
-
-<div class="section-label" style="color:#a7d5ff">
-    PERSONAL FINANCE
-</div>
-
-<h2>
-Need Funds for Your Next Goal?
-</h2>
-
-<p>
-Whether it is a personal requirement, education,
-wedding, medical expense or another important goal,
-we can help you explore suitable loan options.
-</p>
-
-<a href="#apply" class="btn">
-Check Your Options →
-</a>
-
-</div>
-
-
-<div class="feature-card feature-light">
-
-<div class="section-label">
-    BUSINESS FINANCE
-</div>
-
-<h2>
-Grow Your Business With the Right Funding
-</h2>
-
-<p>
-Explore business finance solutions for expansion,
-working capital, equipment and other business needs.
-</p>
-
-<a href="#apply" class="btn btn-blue">
-Enquire Now →
-</a>
 
 </div>
 
@@ -1988,128 +2085,85 @@ your application journey.
 
 
 <!-- =========================================================
-     HOW IT WORKS
+     CUSTOMER + CONNECTOR PROCESS
 ========================================================= -->
 
-<section class="section process" id="apply">
+<section class="section process" id="customer-apply">
 
 <div class="container process-layout">
-
 
 <div>
 
 <div class="section-label">
-    HOW IT WORKS
+    NEED A LOAN?
 </div>
 
 <div class="process-title">
-
-<h2>
-Simple Steps.<br>
-Clear Guidance.
-</h2>
-
+<h2>Simple Steps.<br>Clear Guidance.</h2>
 </div>
 
 <p>
-Tell us your requirement and our team will help
-you understand the next steps.
+Tell us your requirement and our team will help you understand
+the available options and next steps.
 </p>
-
 
 <div class="steps" style="margin-top:35px">
 
-
 <div class="step">
-
 <div class="step-icon">📝</div>
-
 <div class="step-number">01</div>
-
 <h4>Submit</h4>
-
 <p>Share your requirement.</p>
-
 </div>
 
-
 <div class="step">
-
 <div class="step-icon">✓</div>
-
 <div class="step-number">02</div>
-
 <h4>Eligibility</h4>
-
 <p>Understand your options.</p>
-
 </div>
 
-
 <div class="step">
-
 <div class="step-icon">⚖</div>
-
 <div class="step-number">03</div>
-
 <h4>Compare</h4>
-
 <p>Review suitable options.</p>
-
 </div>
-
 
 <div class="step">
-
 <div class="step-icon">₹</div>
-
 <div class="step-number">04</div>
-
 <h4>Disbursal</h4>
-
 <p>Complete the process.</p>
-
-</div>
-
-
 </div>
 
 </div>
 
+</div>
 
 <div class="form-card">
 
-<div class="label">ENQUIRE NOW</div>
+<div class="label">CUSTOMER ENQUIRY</div>
 
-<h2>Get a Free Consultation</h2>
+<h2>Apply for a Loan</h2>
 
 <p>
 Tell us what you need and our team will contact you.
 </p>
 
-
-<form onsubmit="submitEnquiry(event)">
-
+<form name="loan-enquiry" method="POST" action="https://formsubmit.co/ajax/contact@thejacindia.com" onsubmit="submitEnquiry(event)">
+<input type="hidden" name="_subject" value="New Loan Enquiry | The JAC India">
+<input type="hidden" name="_template" value="table">
+<div style="display:none;">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+</div>
 <div class="form-grid">
 
-<input
-class="form-control"
-type="text"
-placeholder="Your Name"
-required
->
+<input class="form-control" type="text" name="customer_name" placeholder="Your Name" required>
+<input class="form-control" type="tel" name="mobile" placeholder="Mobile Number" required>
 
-<input
-class="form-control"
-type="tel"
-placeholder="Mobile Number"
-required
->
-
-<select class="form-control" required>
-
+<select class="form-control" name="loan_type" required>
 <option value="">Select Loan Type</option>
-
 <option>Home Loan</option>
 <option>Personal Loan</option>
 <option>Business Loan</option>
@@ -2117,37 +2171,17 @@ required
 <option>Gold Loan</option>
 <option>Vehicle Loan</option>
 <option>Insurance</option>
-
 </select>
 
-<input
-class="form-control"
-type="number"
-placeholder="Required Amount"
->
+<input class="form-control" type="number" name="loan_amount" placeholder="Required Amount">
+<input class="form-control" type="text" name="city" placeholder="City">
+<input class="form-control" type="email" name="email" placeholder="Email Address">
 
-<input
-class="form-control"
-type="text"
-placeholder="City"
->
-
-<input
-class="form-control"
-type="email"
-placeholder="Email Address"
->
-
-<button
-class="btn submit form-full"
-type="submit">
-
-Submit Enquiry →
-
+<button class="btn submit form-full" type="submit">
+Submit Loan Enquiry →
 </button>
 
 </div>
-
 </form>
 
 <div class="form-security">
@@ -2162,7 +2196,118 @@ Submit Enquiry →
 
 
 <!-- =========================================================
-     CALCULATORS
+     CONNECTOR / FILE SUBMISSION
+========================================================= -->
+
+<section class="section process connector-section" id="connector-apply">
+
+<div class="container process-layout">
+
+<div>
+
+<div class="section-label">
+    FOR CONNECTORS / DSAs
+</div>
+
+<div class="process-title">
+<h2>Partner With The JAC India.</h2>
+</div>
+
+<p>
+Have a customer or loan file? Share it with us and our team will help assess,
+place and coordinate the file with a suitable lending partner.
+</p>
+
+<div class="steps" style="margin-top:35px">
+
+<div class="step">
+<div class="step-icon">📄</div>
+<div class="step-number">01</div>
+<h4>Submit</h4>
+<p>Share the file details.</p>
+</div>
+
+<div class="step">
+<div class="step-icon">✓</div>
+<div class="step-number">02</div>
+<h4>Assessment</h4>
+<p>We review the case.</p>
+</div>
+
+<div class="step">
+<div class="step-icon">🏦</div>
+<div class="step-number">03</div>
+<h4>Placement</h4>
+<p>Coordinate with the lender.</p>
+</div>
+
+<div class="step">
+<div class="step-icon">₹</div>
+<div class="step-number">04</div>
+<h4>Payout</h4>
+<p>After successful disbursal.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="form-card">
+
+<div class="label">CONNECTOR FILE SUBMISSION</div>
+
+<h2>Submit a Loan File</h2>
+
+<p>
+Share the file details and our team can get in touch for the next step.
+</p>
+
+<form name="connector-dsa" method="POST" action="https://formsubmit.co/ajax/contact@thejacindia.com" onsubmit="submitConnector(event)">
+<input type="hidden" name="_subject" value="New Connector / DSA Loan File | The JAC India">
+<input type="hidden" name="_template" value="table">
+<div style="display:none;">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+</div>
+<div class="form-grid">
+
+<input class="form-control" type="text" name="connector_name" placeholder="Connector / DSA Name" required>
+<input class="form-control" type="tel" name="connector_mobile" placeholder="Connector Mobile Number" required>
+
+<input class="form-control" type="text" name="customer_name" placeholder="Customer Name" required>
+<select class="form-control" name="loan_type" required>
+<option value="">Select Loan Type</option>
+<option>Home Loan</option>
+<option>Personal Loan</option>
+<option>Business Loan</option>
+<option>Mortgage Loan</option>
+<option>Gold Loan</option>
+<option>Vehicle Loan</option>
+</select>
+
+<input class="form-control" type="number" name="loan_amount" placeholder="Required Loan Amount">
+<input class="form-control" type="text" name="customer_city" placeholder="Customer City">
+
+
+<button class="btn submit form-full" type="submit">
+Submit Loan File →
+</button>
+
+</div>
+</form>
+
+<div class="form-security">
+🔒 File information should be shared only with the necessary authorization.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     CALCULATOR
 ========================================================= -->
 
 <section class="section calculators" id="calculators">
@@ -2180,185 +2325,253 @@ Loan EMI Calculator
 </h2>
 
 <p>
-Estimate your monthly EMI before applying for a loan.
+Calculate your monthly EMI, interest payable and total repayment amount.
 </p>
 
 </div>
 
 
-<div class="calculator-grid">
+<div class="loan-calculator-box">
+
+    <!-- LEFT: INPUTS + RESULTS -->
+
+    <div class="calculator-left">
+
+        <h3>Calculate Your Loan</h3>
 
 
-<div class="calculator">
+        <div class="calc-input">
 
-<h3>Personal Loan EMI</h3>
+            <label for="loanAmount">
+                Loan Amount (₹)
+            </label>
 
-<div class="calc-input">
+            <input
+                id="loanAmount"
+                type="number"
+                value="500000"
+                min="1000"
+                step="1000"
+                oninput="calculateLoan()"
+            >
 
-<label>Loan Amount (₹)</label>
-
-<input
-id="personalAmount"
-type="number"
-value="500000"
-oninput="calculatePersonal()"
->
-
-</div>
-
-<div class="calc-input">
-
-<label>Interest Rate (%)</label>
-
-<input
-id="personalRate"
-type="number"
-value="12"
-step=".1"
-oninput="calculatePersonal()"
->
-
-</div>
-
-<div class="calc-input">
-
-<label>Tenure (Years)</label>
-
-<input
-id="personalYears"
-type="number"
-value="5"
-oninput="calculatePersonal()"
->
-
-</div>
-
-<div class="calc-result">
-
-<span>Estimated Monthly EMI</span>
-
-<strong id="personalEMI">₹11,122</strong>
-
-</div>
-
-</div>
+        </div>
 
 
-<div class="calculator">
+        <div class="calc-input">
 
-<h3>Home Loan EMI</h3>
+            <label for="interestRate">
+                Interest Rate (% Per Year)
+            </label>
 
-<div class="calc-input">
+            <input
+                id="interestRate"
+                type="number"
+                value="12"
+                min="0"
+                step=".1"
+                oninput="calculateLoan()"
+            >
 
-<label>Loan Amount (₹)</label>
-
-<input
-id="homeAmount"
-type="number"
-value="3000000"
-oninput="calculateHome()"
->
-
-</div>
-
-<div class="calc-input">
-
-<label>Interest Rate (%)</label>
-
-<input
-id="homeRate"
-type="number"
-value="8.5"
-step=".1"
-oninput="calculateHome()"
->
-
-</div>
-
-<div class="calc-input">
-
-<label>Tenure (Years)</label>
-
-<input
-id="homeYears"
-type="number"
-value="20"
-oninput="calculateHome()"
->
-
-</div>
-
-<div class="calc-result">
-
-<span>Estimated Monthly EMI</span>
-
-<strong id="homeEMI">₹26,035</strong>
-
-</div>
-
-</div>
+        </div>
 
 
-<div class="calculator">
+        <div class="calc-input">
 
-<h3>Vehicle Loan EMI</h3>
+            <label for="loanTenure">
+                Loan Tenure (Years)
+            </label>
 
-<div class="calc-input">
+            <input
+                id="loanTenure"
+                type="number"
+                value="5"
+                min="1"
+                max="40"
+                step="1"
+                oninput="calculateLoan()"
+            >
 
-<label>Loan Amount (₹)</label>
+        </div>
 
-<input
-id="vehicleAmount"
-type="number"
-value="800000"
-oninput="calculateVehicle()"
->
 
-</div>
+        <div class="loan-results">
 
-<div class="calc-input">
+            <div class="result-card">
 
-<label>Interest Rate (%)</label>
+                <span>
+                    Monthly EMI
+                </span>
 
-<input
-id="vehicleRate"
-type="number"
-value="10"
-step=".1"
-oninput="calculateVehicle()"
->
+                <strong id="monthlyEMI">
+                    ₹0
+                </strong>
 
-</div>
+            </div>
 
-<div class="calc-input">
 
-<label>Tenure (Years)</label>
+            <div class="result-card">
 
-<input
-id="vehicleYears"
-type="number"
-value="5"
-oninput="calculateVehicle()"
->
+                <span>
+                    Net Amount Payable
+                </span>
 
-</div>
+                <strong id="principalAmount">
+                    ₹0
+                </strong>
 
-<div class="calc-result">
+            </div>
 
-<span>Estimated Monthly EMI</span>
 
-<strong id="vehicleEMI">₹16,998</strong>
+            <div class="result-card">
 
-</div>
+                <span>
+                    Interest Payable
+                </span>
 
-</div>
+                <strong id="interestAmount">
+                    ₹0
+                </strong>
 
+            </div>
+
+
+            <div class="result-card total-card">
+
+                <span>
+                    Total Amount Payable
+                </span>
+
+                <strong id="totalAmount">
+                    ₹0
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT: GRAPH -->
+
+    <div class="calculator-right chart-card">
+
+        <h3>Loan Summary</h3>
+
+
+        <div class="loan-chart-wrap">
+
+            <div class="loan-chart" id="loanChart">
+
+                <div class="loan-chart-center">
+
+                    <span>Total Payable</span>
+
+                    <strong id="chartTotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-details">
+
+            <div class="chart-detail">
+
+                <span class="chart-dot principal-dot"></span>
+
+                <div>
+
+                    <small>Principal Amount</small>
+
+                    <strong id="chartPrincipal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-detail">
+
+                <span class="chart-dot interest-dot"></span>
+
+                <div>
+
+                    <small>Total Interest</small>
+
+                    <strong id="chartInterest">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-box">
+
+            <div class="summary-row">
+
+                <span>Loan Amount</span>
+
+                <strong id="summaryLoan">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Interest Rate</span>
+
+                <strong id="summaryRate">
+                    0%
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Tenure</span>
+
+                <strong id="summaryTenure">
+                    0 Years
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Interest Share</span>
+
+                <strong id="interestShare">
+                    0%
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
 </div>
 
 </section>
+
 
 
 <!-- =========================================================
@@ -2403,207 +2616,6 @@ Trusted Financial Partners
 </section>
 
 
-<!-- =========================================================
-     FAQ
-========================================================= -->
-
-<section class="section faq">
-
-<div class="container">
-
-<div class="section-head">
-
-<div class="section-label">
-    FAQ
-</div>
-
-<h2>
-Frequently Asked Questions
-</h2>
-
-<p>
-Some common questions about our loan assistance.
-</p>
-
-</div>
-
-
-<div class="faq-container">
-
-
-<div class="faq-item">
-
-<div class="faq-question" onclick="toggleFaq(this)">
-    How can I apply for a loan?
-    <span class="faq-plus">+</span>
-</div>
-
-<div class="faq-answer">
-
-<p>
-You can submit the enquiry form on this website.
-Our team can then understand your requirement and
-guide you through the next steps.
-</p>
-
-</div>
-
-</div>
-
-
-<div class="faq-item">
-
-<div class="faq-question" onclick="toggleFaq(this)">
-    What types of loans do you assist with?
-    <span class="faq-plus">+</span>
-</div>
-
-<div class="faq-answer">
-
-<p>
-We provide assistance for Home Loans, Personal Loans,
-Business Loans, Mortgage Loans, Gold Loans and
-Vehicle Loans, subject to lender eligibility and policies.
-</p>
-
-</div>
-
-</div>
-
-
-<div class="faq-item">
-
-<div class="faq-question" onclick="toggleFaq(this)">
-    How much loan can I get?
-    <span class="faq-plus">+</span>
-</div>
-
-<div class="faq-answer">
-
-<p>
-Loan amount depends on factors such as income,
-credit profile, existing obligations, property or
-asset details and the lender's eligibility criteria.
-</p>
-
-</div>
-
-</div>
-
-
-<div class="faq-item">
-
-<div class="faq-question" onclick="toggleFaq(this)">
-    Is loan approval guaranteed?
-    <span class="faq-plus">+</span>
-</div>
-
-<div class="faq-answer">
-
-<p>
-No. Final approval, interest rate, loan amount and
-other terms are decided by the respective lender
-based on its eligibility and credit policies.
-</p>
-
-</div>
-
-</div>
-
-
-<div class="faq-item">
-
-<div class="faq-question" onclick="toggleFaq(this)">
-    Do you charge for loan assistance?
-    <span class="faq-plus">+</span>
-</div>
-
-<div class="faq-answer">
-
-<p>
-Any applicable service charges, lender charges or
-other fees will depend on the product and arrangement.
-Please confirm all charges before proceeding.
-</p>
-
-</div>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-     SEO CONTENT
-========================================================= -->
-
-<section class="content-section">
-
-<div class="container content">
-
-<h2>
-The JAC India – Loan & Financial Solutions
-</h2>
-
-<p>
-The JAC India helps individuals and businesses explore
-suitable financial solutions through a guided and
-customer-focused process. Our objective is to make
-the loan application journey easier to understand.
-</p>
-
-<h3>
-Home Loan
-</h3>
-
-<p>
-A home loan can help eligible customers finance the
-purchase, construction or other approved housing
-requirements. Eligibility, interest rates and loan terms
-are determined by the respective financial institution.
-</p>
-
-<h3>
-Personal Loan
-</h3>
-
-<p>
-Personal loans can be used for eligible personal
-financial requirements. Applicants are generally assessed
-based on income, employment, credit history and other
-lender-specific criteria.
-</p>
-
-<h3>
-Business Loan
-</h3>
-
-<p>
-Business finance can help eligible businesses meet
-working-capital, expansion or other approved business
-requirements. Loan availability and terms depend on
-the lender's assessment.
-</p>
-
-<h3>
-Choose the Right Financial Solution
-</h3>
-
-<p>
-Every financial requirement is different. The JAC India
-aims to understand the customer's requirement and help
-them explore suitable options available through its
-financial partners.
-</p>
-
-</div>
-
-</section>
 
 
 <!-- =========================================================
@@ -2628,7 +2640,7 @@ Start with a simple enquiry and speak with our team.
 
 </div>
 
-<a href="#apply" class="btn">
+<a href="#customer-apply" class="btn">
 Start Your Enquiry →
 </a>
 
@@ -2822,17 +2834,20 @@ function emi(amount, rate, years){
 
     let months = years * 12;
 
+    if(months <= 0 || amount <= 0){
+        return 0;
+    }
+
     if(monthlyRate === 0){
         return amount / months;
     }
 
-    let value =
+    return (
         amount *
         monthlyRate *
         Math.pow(1 + monthlyRate, months) /
-        (Math.pow(1 + monthlyRate, months) - 1);
-
-    return value;
+        (Math.pow(1 + monthlyRate, months) - 1)
+    );
 
 }
 
@@ -2844,61 +2859,101 @@ function formatMoney(value){
 }
 
 
-function calculatePersonal(){
+function calculateLoan(){
 
     let amount =
-        Number(document.getElementById("personalAmount").value);
+        Number(document.getElementById("loanAmount").value) || 0;
 
     let rate =
-        Number(document.getElementById("personalRate").value);
+        Number(document.getElementById("interestRate").value) || 0;
 
     let years =
-        Number(document.getElementById("personalYears").value);
+        Number(document.getElementById("loanTenure").value) || 0;
 
-    let result = emi(amount,rate,years);
 
-    document.getElementById("personalEMI").innerText =
-        formatMoney(result);
+    let months = years * 12;
+
+    let monthlyEMI = emi(amount, rate, years);
+
+    let totalAmount = monthlyEMI * months;
+
+    let interestAmount = Math.max(totalAmount - amount, 0);
+
+
+    /* MAIN RESULTS */
+
+    document.getElementById("monthlyEMI").innerText =
+        formatMoney(monthlyEMI);
+
+    document.getElementById("principalAmount").innerText =
+        formatMoney(amount);
+
+    document.getElementById("interestAmount").innerText =
+        formatMoney(interestAmount);
+
+    document.getElementById("totalAmount").innerText =
+        formatMoney(totalAmount);
+
+
+    /* GRAPH + SUMMARY */
+
+    document.getElementById("chartPrincipal").innerText =
+        formatMoney(amount);
+
+    document.getElementById("chartInterest").innerText =
+        formatMoney(interestAmount);
+
+    document.getElementById("chartTotal").innerText =
+        formatMoney(totalAmount);
+
+    document.getElementById("summaryLoan").innerText =
+        formatMoney(amount);
+
+    document.getElementById("summaryRate").innerText =
+        rate.toFixed(1) + "%";
+
+    document.getElementById("summaryTenure").innerText =
+        years + (years === 1 ? " Year" : " Years");
+
+
+    /* INTEREST PERCENTAGE */
+
+    let interestPercentage =
+        totalAmount > 0
+        ? (interestAmount / totalAmount) * 100
+        : 0;
+
+    document.getElementById("interestShare").innerText =
+        interestPercentage.toFixed(1) + "%";
+
+
+    /* DONUT GRAPH */
+
+    let principalPercentage =
+        totalAmount > 0
+        ? (amount / totalAmount) * 100
+        : 100;
+
+    let principalAngle =
+        principalPercentage * 3.6;
+
+    let chart =
+        document.getElementById("loanChart");
+
+    chart.style.background =
+        "conic-gradient(" +
+        "var(--blue) 0deg " +
+        principalAngle + "deg, " +
+        "#f59e0b " +
+        principalAngle + "deg 360deg" +
+        ")";
 
 }
 
 
-function calculateHome(){
+/* INITIAL CALCULATION */
 
-    let amount =
-        Number(document.getElementById("homeAmount").value);
-
-    let rate =
-        Number(document.getElementById("homeRate").value);
-
-    let years =
-        Number(document.getElementById("homeYears").value);
-
-    let result = emi(amount,rate,years);
-
-    document.getElementById("homeEMI").innerText =
-        formatMoney(result);
-
-}
-
-
-function calculateVehicle(){
-
-    let amount =
-        Number(document.getElementById("vehicleAmount").value);
-
-    let rate =
-        Number(document.getElementById("vehicleRate").value);
-
-    let years =
-        Number(document.getElementById("vehicleYears").value);
-
-    let result = emi(amount,rate,years);
-
-    document.getElementById("vehicleEMI").innerText =
-        formatMoney(result);
-
-}
+calculateLoan();
 
 
 /* =========================================================
@@ -2918,12 +2973,83 @@ function toggleFaq(element){
    FORM
 ========================================================= */
 
-function submitEnquiry(event){
+async function submitFormToEmail(event, form, successMessage){
 
     event.preventDefault();
 
-    alert(
-        "Thank you for your enquiry. Our team will contact you shortly."
+    const button = form.querySelector("button[type=\"submit\"]");
+    const originalText = button ? button.innerHTML : "";
+
+    if(button){
+        button.disabled = true;
+        button.innerHTML = "Sending...";
+    }
+
+    try{
+
+        const formData = new FormData(form);
+        const data = {};
+
+        formData.forEach(function(value, key){
+            data[key] = value;
+        });
+
+        const response = await fetch(form.action, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if(!response.ok || result.success === false){
+            throw new Error(result.message || "Form submission failed");
+        }
+
+        form.reset();
+        alert(successMessage);
+
+    }catch(error){
+
+        console.error("Form submission error:", error);
+        alert("Sorry, your submission could not be sent. Please try again.");
+
+    }finally{
+
+        if(button){
+            button.disabled = false;
+            button.innerHTML = originalText;
+        }
+
+    }
+
+}
+
+
+function submitEnquiry(event){
+
+    submitFormToEmail(
+        event,
+        event.currentTarget,
+        "Thank you for your loan enquiry. Our team will contact you shortly."
+    );
+
+}
+
+
+/* =========================================================
+   CONNECTOR FILE FORM
+========================================================= */
+
+function submitConnector(event){
+
+    submitFormToEmail(
+        event,
+        event.currentTarget,
+        "Thank you. Your loan file details have been received. Our team will contact you for the next step."
     );
 
 }
@@ -2946,12 +3072,6 @@ document.querySelectorAll(".nav > a").forEach(function(link){
 
 });
 
-
-/* INITIAL CALCULATIONS */
-
-calculatePersonal();
-calculateHome();
-calculateVehicle();
 
 </script>
 
